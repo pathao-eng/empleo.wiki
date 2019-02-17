@@ -9,7 +9,7 @@ type EmpleoSource interface {
 }
 ```
 
-Note : app will keep calling as long as Fetch() function returns true.
+Note : app will keep calling `Fetch()` as long as `Fetch()` function returns `true`.
 Example,
 
 ```go
