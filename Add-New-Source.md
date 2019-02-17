@@ -2,7 +2,7 @@ Follow the instruction to add a new job source.
 
 Implement a Plugin satisfying interface,
 
-```
+```go
 type EmpleoSource interface {
 	Init() error
 	Fetch() ([]Empleo, bool)
@@ -12,7 +12,7 @@ type EmpleoSource interface {
 Note : app will keep calling as long as Fetch() function returns true.
 Example,
 
-```
+```go
 type EuroTechJobs struct {
 	CurrentPage int
 	EndPage     int
@@ -44,9 +44,9 @@ func (i *EuroTechJobs) Fetch() ([]core.Empleo, bool) {
 	return empleos, false
 }
 
-var EUROTECHJOBS EuroTechJobs
+var EUROTECHJOBS EuroTechJobs    // use the instance variable name in config.json
 ```
 
-Now put the plugin in sources directory and execute ./build_plugins.sh it will generate the .so file in bin directory.
+Now put the plugin in sources directory and execute `./build_plugins.sh` it will generate the .so file in bin directory.
 
-Finally add instance variable name in config.json file and you are done.
+Finally add instance variable name in `config.json` file and you are done.
